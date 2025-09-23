@@ -33,7 +33,7 @@ const socials = [
     },
     {
         label: 'Instagram',
-        href: 'https://www.instagram.com/samuka.dev'
+        href: 'https://www.instagram.com/samukajj'
     },
 ];
 
