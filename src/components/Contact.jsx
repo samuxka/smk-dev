@@ -49,7 +49,7 @@ const Contact = () => {
                 </div>
 
                 <form 
-                    action="https://getform.io/f/azyyxmeb"
+                    action="https://getform.io/f/bgdjqjna"
                     method="POST"
                     className="xl:pl-10 2xl:pl-20"
                 >
