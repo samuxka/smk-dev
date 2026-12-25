@@ -3,86 +3,65 @@
   * @license Apache-2.0
   */
 
-import { useEffect, useRef } from "react"
-import PropTypes from "prop-types"
+import { useLayoutEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import PropTypes from 'prop-types'
+import { languages } from '../i18n'
+
+const navItems = ['home', 'about', 'work', 'contact']
 
 const Navbar = ({ navOpen }) => {
-    const lastActiveLink = useRef()
-    const activeBox = useRef()
+    const { t, i18n } = useTranslation()
+    const [activeSection, setActiveSection] = useState('home')
+    const activeLink = useRef(null)
+    const activeBox = useRef(null)
 
-    const initActiveBox = () => {
-        activeBox.current.style.top = lastActiveLink.current.offsetTop + 'px' 
-        activeBox.current.style.left = lastActiveLink.current.offsetLeft + 'px' 
-        activeBox.current.style.width = lastActiveLink.current.offsetWidth + 'px' 
-        activeBox.current.style.height = lastActiveLink.current.offsetHeight + 'px' 
-    }
+    useLayoutEffect(() => {
+        const link = activeLink.current
+        const box = activeBox.current
 
-    useEffect(initActiveBox, [])
-    window.addEventListener('resize', initActiveBox)
-
-    const activeCurrentLink = (event) => {
-        lastActiveLink.current?.classList.remove('active')
-        event.target.classList.add('active')
-        lastActiveLink.current = event.target
-
-        activeBox.current.style.top = event.target.offsetTop + 'px' 
-        activeBox.current.style.left = event.target.offsetLeft + 'px' 
-        activeBox.current.style.width = event.target.offsetWidth + 'px' 
-        activeBox.current.style.height = event.target.offsetHeight + 'px' 
-    }
-
-    const navItems = [
-        {
-            label: 'Home',
-            link: '#home',
-            className: 'nav-link active',
-            ref: lastActiveLink
-        },
-        {
-            label: 'About',
-            link: '#about',
-            className: 'nav-link'
-        },
-        {
-            label: 'Work',
-            link: '#work',
-            className: 'nav-link'
-        },
-        {
-            label: 'Reviews',
-            link: '#reviews',
-            className: 'nav-link'
-        },
-        {
-            label: 'Contact',
-            link: '#contact',
-            className: 'nav-link md:hidden'
+        const positionBox = () => {
+            box.style.top = `${link.offsetTop}px`
+            box.style.left = `${link.offsetLeft}px`
+            box.style.width = `${link.offsetWidth}px`
+            box.style.height = `${link.offsetHeight}px`
         }
-    ]
+
+        positionBox()
+        window.addEventListener('resize', positionBox)
+        return () => window.removeEventListener('resize', positionBox)
+    }, [activeSection, i18n.resolvedLanguage])
 
     return (
-        <nav className={'navbar ' + (navOpen ? 'active' : '')}>
-            {navItems.map(({ label, link, className, ref }, key) => (
-                <a 
-                    href={link} 
-                    key={key}
-                    ref={ref}
-                    className={className}
-                    onClick={activeCurrentLink}
+        <nav id="site-nav" className={`navbar ${navOpen ? 'active' : ''}`}>
+            {navItems.map((section) => (
+                <a
+                    key={section}
+                    href={`#${section}`}
+                    ref={section === activeSection ? activeLink : null}
+                    className={`nav-link ${section === activeSection ? 'active' : ''} ${section === 'contact' ? 'nav-contact' : ''}`}
+                    onClick={() => setActiveSection(section)}
                 >
-                    {label}
+                    {t(`nav.${section}`)}
                 </a>
             ))}
-            <div 
-                className="active-box"
-                ref={activeBox}
-            ></div>
+            <select
+                aria-label={t('nav.language')}
+                className="nav-language"
+                value={i18n.resolvedLanguage}
+                onChange={(event) => i18n.changeLanguage(event.target.value)}
+            >
+                {Object.entries(languages).map(([code, label]) => (
+                    <option key={code} value={code} lang={code}>{label}</option>
+                ))}
+            </select>
+            <div className="active-box" ref={activeBox} />
         </nav>
     )
 }
 
 Navbar.propTypes = {
-    navOpen: PropTypes.bool.isRequired
+    navOpen: PropTypes.bool.isRequired,
 }
 
 export default Navbar

@@ -1,3 +1,5 @@
+import { useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 const socialLinks = [
     {
@@ -24,21 +26,74 @@ const socialLinks = [
 ];
 
 const Contact = () => {
+    const { t } = useTranslation()
+    const [status, setStatus] = useState('idle')
+    const lastAttempt = useRef(null)
+    const submitting = useRef(false)
+
+    const submit = async (event) => {
+        event.preventDefault()
+        if (submitting.current) return
+
+        const form = event.currentTarget
+        const data = new FormData(form)
+        const fields = {
+            name: data.get('name').trim(),
+            email: data.get('email').trim(),
+            message: data.get('message').trim(),
+            website: data.get('website'),
+        }
+
+        if (!fields.name || !fields.email || !fields.message) {
+            setStatus('invalid')
+            return
+        }
+
+        submitting.current = true
+        setStatus('sending')
+
+        try {
+            const payload = JSON.stringify(fields)
+            if (lastAttempt.current?.payload !== payload) {
+                lastAttempt.current = { payload, id: crypto.randomUUID() }
+            }
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ...fields, requestId: lastAttempt.current.id }),
+            })
+            const result = await response.json()
+
+            if (response.ok && result.ok) {
+                form.reset()
+                lastAttempt.current = null
+                setStatus('sent')
+            } else {
+                setStatus(result.error === 'invalid' ? 'invalid' : 'error')
+            }
+        } catch {
+            setStatus('error')
+        } finally {
+            submitting.current = false
+        }
+    }
+
     return (
         <section className="section reveal-up" id="contact">
             <div className="container lg:grid lg:grid-cols-2 lg:items-stretch reveal-up">
 
                 <div className="md-12 lg:mb-0 lg:flex lg:flex-col reveal-up">
-                    <h2 className="headline-2 lg:max-w-[12ch] reveal-up">Contact me for collaboration</h2>
+                    <h2 className="headline-2 lg:max-w-[12ch] reveal-up">{t('contact.title')}</h2>
                     <p className="text-zinc-400 mt-3 mb-8 max-w-[50ch] lg:max-w-[30ch] reveal-up">
-                        Reach out today to discuss your project needs and start collaborating on something amazing!
+                        {t('contact.description')}
                     </p>
 
                     <div className="flex items-center gap-2 mt-auto reveal-up">
-                        {socialLinks.map(({ href, icon }, key) => (
+                        {socialLinks.map(({ href, icon, alt }, key) => (
                             <a
                                 key={key}
                                 href={href}
+                                aria-label={alt}
                                 target="_blank"
                                 className="w-12 h-12 grid place-items-center ring-inset ring-2 ring-zinc-50/5 rounded-sm transition-[background-color,color] hover:bg-zinc-50 hover:text-zinc-950 text-zinc-50/50 active:bg-zinc-50/80 reveal-up"
                             >
@@ -49,8 +104,8 @@ const Contact = () => {
                 </div>
 
                 <form 
-                    action="https://getform.io/f/bgdjqjna"
-                    method="POST"
+                    onSubmit={submit}
+                    aria-busy={status === 'sending'}
                     className="xl:pl-10 2xl:pl-20"
                 >
                     <div className="md:grid md:items-center md:grid-cols-2 md:gap-2">
@@ -58,8 +113,8 @@ const Contact = () => {
                             <label 
                                 htmlFor="name"
                                 className="label reveal-up"
-                            >  
-                                Name
+                            >
+                                {t('contact.name')}
                             </label>
 
                             <input 
@@ -68,7 +123,8 @@ const Contact = () => {
                                 id="name"
                                 autoComplete="name"
                                 required 
-                                placeholder="Ex.: Samuel Oliveira"
+                                maxLength={100}
+                                placeholder="Samuel Oliveira"
                                 className="text-field reveal-up" 
                             />
                         </div>
@@ -76,8 +132,8 @@ const Contact = () => {
                             <label 
                                 htmlFor="email"
                                 className="label reveal-up"
-                            >  
-                                Email
+                            >
+                                {t('contact.email')}
                             </label>
 
                             <input 
@@ -86,7 +142,8 @@ const Contact = () => {
                                 id="email"
                                 autoComplete="email"
                                 required 
-                                placeholder="Ex.: samuka@example.com"
+                                maxLength={254}
+                                placeholder="samuka@example.com"
                                 className="text-field reveal-up" 
                             />
                         </div>
@@ -97,25 +154,34 @@ const Contact = () => {
                             htmlFor="message" 
                             className="label reveal-up"
                         >
-                            Message
+                            {t('contact.message')}
                         </label>
 
                         <textarea 
                             name="message" 
                             id="message"
-                            placeholder="Hi! Write a message for me"
+                            placeholder={t('contact.messagePlaceholder')}
+                            maxLength={5000}
                             required
                             className="text-field resize-none min-h-32 max-h-80 reveal-up"
                         ></textarea>
                     </div>
 
-                    <button 
+                    <div hidden>
+                        <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+                    </div>
+
+                    <button
                         type="submit"
-                        className="btn btn-primary [&]:max-w-full w-full justify-center reveal-up"
+                        disabled={status === 'sending'}
+                        className="btn btn-primary disabled:opacity-60 [&]:max-w-full w-full justify-center reveal-up"
                     >
-                        Submit
+                        {t(status === 'sending' ? 'contact.sending' : 'contact.submit')}
                     </button>
 
+                    <p role="status" className="mt-3 text-sm text-zinc-300">
+                        {status !== 'idle' && status !== 'sending' && t(`contact.${status}`)}
+                    </p>
                 </form>      
             </div>
         </section>

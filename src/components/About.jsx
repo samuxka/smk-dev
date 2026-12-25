@@ -1,25 +1,29 @@
 
+import { useTranslation } from "react-i18next"
+
 const aboutItems = [
     {
-      label: 'Project done',
-      number: 15
+      label: 'about.projects',
+      number: 5
     },
     {
-      label: 'Years of experience',
+      label: 'about.experience',
       number: 3
     }
   ];
 
 const About = () => {
+    const { t } = useTranslation()
+
     return(
         <section
             id="about"
             className="section reveal-up"
         >
             <div className="container reveal-up">
-                <div className="bg-zinc-800/50 border border-zinc-500/50 rounded-sm md:p-12 sm:p-5 reveal-up">
+                <div className="bg-zinc-800/50 border border-zinc-500/50 rounded-sm p-5 md:p-12 reveal-up">
                     <p className="text-zinc-300 mb-4 md:mb-8 md:text-xl md:max-w-[60ch] reveal-up">
-                        Welcome! I&apos;m Samuel, a professional Frontend developer with a knack for crafting visually stunning and highly functional websites. Combining creativity and technical masterpiece that excels in both appearance and performance.
+                        {t('about.bio')}
                     </p>
                     <div className="flex flex-wrap items-center gap-4 md:gap-7 reveal-up">
                         {
@@ -27,9 +31,8 @@ const About = () => {
                                 <div key={key}>
                                     <div className="flex items-center md:mb-2 reveal-up">
                                         <span className="text-2xl font-semibold md:text-4xl reveal-up">{number}</span>
-                                        <span className="text-sky-400 font-semibold md:text-3xl reveal-up">+</span>
                                     </div>
-                                    <p className="text-sm text-zinc-400 reveal-up">{label}</p>
+                                    <p className="text-sm text-zinc-400 reveal-up">{t(label)}</p>
                                 </div>
                             ))
                         }

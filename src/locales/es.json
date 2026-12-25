@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "work": "Proyectos",
+    "contact": "Contacto",
+    "contactMe": "Contáctame",
+    "language": "Idioma",
+    "menu": "Menú de navegación"
+  },
+  "hero": {
+    "portrait": "Retrato de Samuel",
+    "available": "Disponible para trabajar",
+    "greeting": "<¡Hola, mundo!/>",
+    "title": "El desarrollador que estabas buscando",
+    "download": "Descargar CV",
+    "scroll": "Desplázate hacia abajo"
+  },
+  "about": {
+    "bio": "Hola, me llamo Samuel, tengo 19 años y soy desarrollador frontend. Llevo tres años trabajando en el sector, tengo conocimientos sólidos de diseño, soy responsable y aprendo rápido.",
+    "projects": "Proyectos completados",
+    "experience": "Años de experiencia"
+  },
+  "skills": {
+    "title": "Herramientas que uso",
+    "description": "Estas son las herramientas y tecnologías que uso para crear sitios web y aplicaciones.",
+    "typescript": "Lenguaje de programación",
+    "expo": "Framework de desarrollo móvil",
+    "postgresql": "Base de datos relacional",
+    "react": "Biblioteca de interfaces"
+  },
+  "work": {
+    "title": "Proyectos destacados",
+    "erpcastelo": "ERP Castelo - Sistema de gestión empresarial",
+    "interview": "Aplicación de práctica para entrevistas",
+    "comingSoon": "Próximamente"
+  },
+  "contact": {
+    "title": "¿Trabajamos juntos?",
+    "description": "Ponte en contacto conmigo para hablar de tu proyecto y ver cómo podemos colaborar.",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "message": "Mensaje",
+    "messagePlaceholder": "¡Hola! Cuéntame un poco sobre tu proyecto.",
+    "submit": "Enviar mensaje",
+    "sending": "Enviando…",
+    "sent": "Mensaje enviado. ¡Gracias por ponerte en contacto!",
+    "invalid": "Revisa tu nombre, correo electrónico y mensaje.",
+    "error": "No se pudo enviar tu mensaje. Inténtalo de nuevo."
+  },
+  "footer": {
+    "title": "¡Trabajemos juntos!",
+    "start": "Iniciar un proyecto",
+    "sitemap": "Mapa del sitio",
+    "socials": "Redes sociales"
+  }
+}

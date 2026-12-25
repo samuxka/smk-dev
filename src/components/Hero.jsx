@@ -1,8 +1,11 @@
+import { useTranslation } from "react-i18next"
 import { Icon } from "@iconify/react/dist/iconify.js"
 import DecryptText from "../utils/Decrypt"
 import * as btn from "../utils/Button"
 
 const Hero = () => {
+    const { t } = useTranslation()
+
     return (
         <section id="home" className="pt-28 lg:pt-28 reveal-up">
 
@@ -14,7 +17,7 @@ const Hero = () => {
                                 src="/images/avatar-1.jpg"
                                 width={40}
                                 height={40}
-                                alt="Samuka dev portait"
+                                alt={t('hero.portrait')}
                                 className="img-cover reveal-up"
                             />
                         </figure>
@@ -24,26 +27,26 @@ const Hero = () => {
                                 <span className="absolute inset-0 rounded-full bg-green-400 animate-ping reveal-up"></span>
                             </span>
 
-                            Available for work
+                            {t('hero.available')}
                         </div>
                     </div>
 
                     <h2 className="headline-1 max-w-[15ch] sm:max-w-[20ch] lg:max-w-[15ch] mt-5 mb-8 lg:mb-10 reveal-up">
-                        <DecryptText finalText="<Hello, World!/>" speed={100} />
-                        The Developer You&apos;ve Been Searching For
+                        <DecryptText finalText={t('hero.greeting')} speed={100} />
+                        {t('hero.title')}
                         <Icon icon="fluent-emoji:teacup-without-handle" width="50" height="50" />
                     </h2>
 
-                    <div className="flex gap-3 items-center reveal-up">
+                    <div className="flex flex-wrap gap-3 items-center reveal-up">
                         <btn.ButtonPrimary
-                            label="Download CV"
+                            label={t('hero.download')}
                             icon="download"
                             href="/images/samuel.pdf"
                         />
 
                         <btn.ButtonOutline
                             href="#about"
-                            label="Scroll down"
+                            label={t('hero.scroll')}
                             icon="arrow_downward"
                         />
                     </div>
@@ -55,7 +58,7 @@ const Hero = () => {
                             src="/images/hero-banner.png"
                             width={656}
                             height={800}
-                            alt="Samuka dev"
+                            alt={t('hero.portrait')}
                             className="w-full reveal-up"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-10% to-35% to-transparent"></div>

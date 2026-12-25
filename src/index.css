@@ -121,3 +121,12 @@ body{
 .text-field::placeholder{
     @apply text-zinc-400
 }
+.nav-language {
+    @apply h-9 w-full px-2 mt-1 rounded-sm bg-zinc-800 text-sm font-medium text-zinc-50 md:ml-2 md:mt-0 md:w-auto;
+}
+
+@media (min-width: 768px) {
+    .nav-contact {
+        display: none;
+    }
+}

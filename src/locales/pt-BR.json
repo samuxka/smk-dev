@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "home": "Início",
+    "about": "Sobre",
+    "work": "Projetos",
+    "contact": "Contato",
+    "contactMe": "Fale comigo",
+    "language": "Idioma",
+    "menu": "Menu de navegação"
+  },
+  "hero": {
+    "portrait": "Retrato de Samuel",
+    "available": "Disponível para trabalhar",
+    "greeting": "<Olá, mundo!/>",
+    "title": "O desenvolvedor que você procura",
+    "download": "Baixar currículo",
+    "scroll": "Role para baixo"
+  },
+  "about": {
+    "bio": "Olá, meu nome é Samuel, tenho 19 anos e sou desenvolvedor frontend. Trabalho há 3 anos na área, tenho um conhecimento sólido em design, sou responsável e aprendo rápido.",
+    "projects": "Projetos concluídos",
+    "experience": "Anos de experiência"
+  },
+  "skills": {
+    "title": "Ferramentas essenciais que uso",
+    "description": "Estas são as ferramentas e tecnologias que uso para criar sites e aplicativos.",
+    "typescript": "Linguagem de programação",
+    "expo": "Framework para desenvolvimento mobile",
+    "postgresql": "Banco de dados relacional",
+    "react": "Biblioteca de interfaces"
+  },
+  "work": {
+    "title": "Destaques do meu portfólio",
+    "erpcastelo": "ERP Castelo - Sistema de gestão empresarial",
+    "interview": "Aplicativo de treino para entrevistas",
+    "comingSoon": "Em breve"
+  },
+  "contact": {
+    "title": "Vamos colaborar?",
+    "description": "Entre em contato para conversar sobre seu projeto e como podemos trabalhar juntos.",
+    "name": "Nome",
+    "email": "E-mail",
+    "message": "Mensagem",
+    "messagePlaceholder": "Olá! Conte um pouco sobre seu projeto.",
+    "submit": "Enviar mensagem",
+    "sending": "Enviando…",
+    "sent": "Mensagem enviada. Obrigado pelo contato!",
+    "invalid": "Confira seu nome, e-mail e mensagem.",
+    "error": "Não foi possível enviar sua mensagem. Tente novamente."
+  },
+  "footer": {
+    "title": "Vamos trabalhar juntos!",
+    "start": "Iniciar um projeto",
+    "sitemap": "Mapa do site",
+    "socials": "Redes sociais"
+  }
+}

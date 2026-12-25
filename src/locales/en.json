@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "work": "Work",
+    "contact": "Contact",
+    "contactMe": "Contact me",
+    "language": "Language",
+    "menu": "Navigation menu"
+  },
+  "hero": {
+    "portrait": "Portrait of Samuel",
+    "available": "Available for work",
+    "greeting": "<Hello, World!/>",
+    "title": "The Developer You've Been Searching For",
+    "download": "Download CV",
+    "scroll": "Scroll down"
+  },
+  "about": {
+    "bio": "Hi, my name is Samuel. I'm 19 years old and a frontend developer. I've worked in the field for three years, have a solid understanding of design, am responsible, and learn quickly.",
+    "projects": "Projects completed",
+    "experience": "Years of experience"
+  },
+  "skills": {
+    "title": "Essential tools I use",
+    "description": "These are the tools and technologies I use to build websites and apps.",
+    "typescript": "Programming language",
+    "expo": "Mobile development framework",
+    "postgresql": "Relational database",
+    "react": "UI library"
+  },
+  "work": {
+    "title": "My portfolio highlights",
+    "erpcastelo": "ERP Castelo - Enterprise management system",
+    "interview": "Interview training app",
+    "comingSoon": "Coming soon"
+  },
+  "contact": {
+    "title": "Contact me for collaboration",
+    "description": "Get in touch to discuss your project and how we can work together.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "messagePlaceholder": "Hi! Tell me about your project.",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "sent": "Message sent. Thanks for reaching out!",
+    "invalid": "Please check your name, email, and message.",
+    "error": "Your message couldn't be sent. Please try again."
+  },
+  "footer": {
+    "title": "Let's work together today!",
+    "start": "Start a project",
+    "sitemap": "Sitemap",
+    "socials": "Socials"
+  }
+}
