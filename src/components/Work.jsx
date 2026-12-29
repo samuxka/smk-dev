@@ -7,37 +7,7 @@ const works = [
         titleKey: 'work.erpcastelo',
         tags: ['logos:react', 'skill-icons:supabase-dark', 'logos:typescript-icon', 'logos:expo-icon'],
         projectLink: 'https://erpcastle.com'
-    },
-    {
-        imgSrc: '/images/project-5.jpg',
-        titleKey: 'work.comingSoon',
-        tags: [],
-        projectLink: '/'
-    },
-    {
-        imgSrc: '/images/project-4.jpg',
-        titleKey: 'work.comingSoon',
-        tags: [],
-        projectLink: '/'
-    },
-    {
-        imgSrc: '/images/project-6.jpg',
-        titleKey: 'work.comingSoon',
-        tags: [],
-        projectLink: '/'
-    },
-    {
-        imgSrc: '/images/project-5.jpg',
-        titleKey: 'work.comingSoon',
-        tags: [],
-        projectLink: '/'
-    },
-    {
-        imgSrc: '/images/project-6.jpg',
-        titleKey: 'work.comingSoon',
-        tags: [],
-        projectLink: '/'
-    },
+    }
 ];
 
 const Work = () => {
